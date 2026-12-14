@@ -5,21 +5,19 @@ import { site } from "@/data/site";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/cn";
-import { SidebarNav } from "./sidebar-nav";
+import { MobileMenuNav } from "./mobile-menu-nav";
 
-interface SidebarProps {
+interface MobileMenuProps {
   id: string;
-  isDesktop: boolean;
   open: boolean;
   onClose: () => void;
 }
 
-export function Sidebar({ id, isDesktop, open, onClose }: SidebarProps) {
+export function MobileMenu({ id, open, onClose }: MobileMenuProps) {
   const panelRef = useRef<HTMLElement>(null);
-  const isDrawerOpen = !isDesktop && open;
 
   useEffect(() => {
-    if (!isDrawerOpen) return;
+    if (!open) return;
     panelRef.current?.querySelector<HTMLElement>("a, button")?.focus();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -31,18 +29,18 @@ export function Sidebar({ id, isDesktop, open, onClose }: SidebarProps) {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKey);
     };
-  }, [isDrawerOpen, onClose]);
+  }, [open, onClose]);
 
   return (
     <>
-      {isDrawerOpen ? <div aria-hidden="true" className="fixed inset-0 z-40 bg-navy/60" onClick={onClose} /> : null}
+      {open ? <div aria-hidden="true" className="fixed inset-0 z-40 bg-navy/60 xl:hidden" onClick={onClose} /> : null}
       <aside
         id={id}
         ref={panelRef}
         aria-label="Site navigation"
-        inert={!isDesktop && !open}
+        inert={!open}
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-72 flex-col gap-6 overflow-y-auto bg-navy p-4 transition-transform lg:sticky lg:top-0 lg:z-auto lg:h-dvh lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col gap-6 overflow-y-auto bg-navy p-4 transition-transform xl:hidden",
           open ? "translate-x-0" : "-translate-x-full",
         )}
       >
@@ -54,13 +52,11 @@ export function Sidebar({ id, isDesktop, open, onClose }: SidebarProps) {
               <span className="text-sm italic text-navy-muted">{site.motto}</span>
             </span>
           </Link>
-          {!isDesktop ? (
-            <Button variant="inverse" size="icon" onClick={onClose} aria-label="Close menu">
-              <Icon name="close" />
-            </Button>
-          ) : null}
+          <Button variant="inverse" size="icon" onClick={onClose} aria-label="Close menu">
+            <Icon name="close" />
+          </Button>
         </div>
-        <SidebarNav items={navigation} />
+        <MobileMenuNav items={navigation} />
       </aside>
     </>
   );

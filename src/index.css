@@ -24,8 +24,15 @@
 
 @layer base {
   html {
-    scroll-padding-top: 1.5rem;
+    /* Clears the sticky header (4rem, or 7.25rem with the desktop contact bar). */
+    scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
+  }
+
+  @media (min-width: 80rem) {
+    html {
+      scroll-padding-top: 8.5rem;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {

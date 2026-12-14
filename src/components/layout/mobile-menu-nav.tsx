@@ -8,7 +8,7 @@ import type { NavEntry, NavGroupItem, NavLinkItem } from "@/types";
 const itemClasses =
   "flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-base font-semibold transition-colors";
 
-function SidebarLink({ item, nested = false }: { item: NavLinkItem; nested?: boolean }) {
+function MobileMenuLink({ item, nested = false }: { item: NavLinkItem; nested?: boolean }) {
   const location = useLocation();
   const active = isNavTargetActive(item.to, location);
 
@@ -28,7 +28,7 @@ function SidebarLink({ item, nested = false }: { item: NavLinkItem; nested?: boo
   );
 }
 
-function SidebarGroup({ group }: { group: NavGroupItem }) {
+function MobileMenuGroup({ group }: { group: NavGroupItem }) {
   const location = useLocation();
   const containsActive = isNavTargetActive(group.basePath, location);
   const [expanded, setExpanded] = useState(containsActive);
@@ -54,7 +54,7 @@ function SidebarGroup({ group }: { group: NavGroupItem }) {
       <ul id={listId} hidden={!open} className="ml-5 mt-1 flex flex-col gap-1 border-l border-navy-soft pl-3">
         {group.children.map((child) => (
           <li key={child.to}>
-            <SidebarLink item={child} nested />
+            <MobileMenuLink item={child} nested />
           </li>
         ))}
       </ul>
@@ -62,16 +62,16 @@ function SidebarGroup({ group }: { group: NavGroupItem }) {
   );
 }
 
-export function SidebarNav({ items }: { items: NavEntry[] }) {
+export function MobileMenuNav({ items }: { items: NavEntry[] }) {
   return (
     <nav aria-label="Main">
       <ul className="flex flex-col gap-1">
         {items.map((item) =>
           item.type === "group" ? (
-            <SidebarGroup key={item.label} group={item} />
+            <MobileMenuGroup key={item.label} group={item} />
           ) : (
             <li key={item.to}>
-              <SidebarLink item={item} />
+              <MobileMenuLink item={item} />
             </li>
           ),
         )}
