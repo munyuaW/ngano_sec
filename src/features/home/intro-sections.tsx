@@ -17,7 +17,7 @@ export function WelcomeSection({ content }: { content: ContentBlock & { image: I
     <Section title={content.title}>
       <div className="grid items-center gap-8 md:grid-cols-2">
         <Paragraphs items={content.paragraphs} />
-        <img src={content.image.src} alt={content.image.alt} loading="lazy" className="aspect-[4/3] w-full rounded-[var(--radius-card)] object-cover" />
+        <img src={content.image.src} alt={content.image.alt} loading="lazy" className="aspect-4/3 w-full rounded-(--radius-card) object-cover" />
       </div>
     </Section>
   );
@@ -29,7 +29,7 @@ export function LeadershipSection({ statements }: { statements: LeadershipStatem
       {statements.map((person) => (
         <Card as="article" key={person.name} className="flex flex-col gap-5">
           <div className="flex items-center gap-4">
-            <img src={person.image.src} alt={person.image.alt} loading="lazy" className="size-20 rounded-full object-cover" />
+            <img src={person.image.src} alt={person.image.alt} loading="lazy" className="size-25 rounded-full object-cover" />
             <div>
               <h2 className="text-2xl font-bold">{person.role}</h2>
               <p className="font-semibold text-primary">{person.name}</p>
