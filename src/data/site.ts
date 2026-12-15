@@ -5,7 +5,7 @@ export const site = {
   shortName: "Ngano Secondary",
   motto: "In Pursuit of Excellence",
   logo: { src: "/images/logo/logo.jpg", alt: "Ngano Secondary School crest" },
-  author: { name: "munyuaw.io", url: "https://portfolio-munyua.vercel.app" },
+  author: { name: "munyuaw", url: "https://munyuadev.co.ke" },
   mapEmbedUrl:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.8111709532527!2d36.2695047749647!3d-0.10846649989046285!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1829dd67ec43c34b%3A0xa7026a47d9fb859e!2sNgano%20Secondary%20School!5e0!3m2!1sen!2ske!4v1754745807917!5m2!1sen!2ske",
   feedback: {
