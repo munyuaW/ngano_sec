@@ -26,9 +26,9 @@ export function HomePage() {
         <NewsSection items={newsItems} />
         <CbeSection groups={cbeSubjectGroups} />
         <ResourcesSection downloads={downloads} links={externalResources} />
-        <TestimonialsSection items={testimonials} />
-        <GallerySection images={gallery} />
         <ContactSection />
+        <GallerySection images={gallery} />
+        <TestimonialsSection items={testimonials} />
       </div>
     </>
   );
