@@ -16,19 +16,24 @@ The official website for Ngano Secondary and Senior School, Ngano, Nyandarua Cou
 
 ## Table of contents
 
-- [Overview](#overview)
-- [What changed in the refactor](#what-changed-in-the-refactor)
-- [Features](#features)
-- [Routes](#routes)
-- [Project structure](#project-structure)
-- [Architecture](#architecture)
-- [Getting started](#getting-started)
-- [Available scripts](#available-scripts)
-- [Editing content](#editing-content)
-- [Deployment](#deployment)
-- [Accessibility](#accessibility)
-- [Contact](#contact)
-- [Author and license](#author-and-license)
+- [Ngano Secondary and Senior School Website](#ngano-secondary-and-senior-school-website)
+  - [Table of contents](#table-of-contents)
+  - [Overview](#overview)
+  - [What changed in the refactor](#what-changed-in-the-refactor)
+  - [Features](#features)
+  - [Routes](#routes)
+  - [Project structure](#project-structure)
+  - [Architecture](#architecture)
+  - [Getting started](#getting-started)
+    - [Prerequisites](#prerequisites)
+    - [Installation](#installation)
+    - [Production build](#production-build)
+  - [Available scripts](#available-scripts)
+  - [Editing content](#editing-content)
+  - [Deployment](#deployment)
+  - [Accessibility](#accessibility)
+  - [Contact](#contact)
+  - [Author and license](#author-and-license)
 
 ## Overview
 
@@ -42,19 +47,17 @@ The site gives parents, students, staff and alumni one place to find:
 
 The site started as a static project: three HTML pages (`index.html`, `departments.html`, `login.html`), hand-written CSS and vanilla JavaScript. The refactor rebuilt it as a React + TypeScript app.
 
-| Area | Before | After |
-| --- | --- | --- |
-| Stack | Vanilla HTML, CSS, JS | React 19, TypeScript, Tailwind CSS 4, Vite |
-| Routing | Separate HTML files, hash anchors (`#games`) and query strings (`?portal=staff`) | React Router in declarative mode with nested routes (`/departments/games`, `/portals/staff`) |
-| Content | Hard-coded in the markup | Typed data modules in `src/data/` |
-| UI | Duplicated markup per page | Reusable components (`Button`, `Card`, `Section`, `PageHero`, `Icon` and more) |
-| Layout | Header and sidebar copied into every page | One shared `AppLayout` with an `<Outlet />` |
-| Navigation | Fixed sidebar | A horizontal navbar with hover dropdowns on large screens and a slide-in menu on mobile |
-| Icons | Font Awesome via CDN | `lucide-react`, tree-shaken through one `Icon` wrapper |
-| Styling | Three global stylesheets | Tailwind utilities with semantic design tokens in `src/index.css` |
-| Accessibility | Partial ARIA labels | Skip link, landmarks, focus management on route change, keyboard-operable menus, carousel and lightbox, and respect for reduced motion |
-
-**Backwards compatibility:** old URLs still work. `/index.html`, `/departments.html#<section>` and `/login.html?portal=<id>` redirect to their new routes, so existing bookmarks and shared links keep working.
+| Area          | Before                                                                           | After                                                                                                                                  |
+| ------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Stack         | Vanilla HTML, CSS, JS                                                            | React 19, TypeScript, Tailwind CSS 4, Vite                                                                                             |
+| Routing       | Separate HTML files, hash anchors (`#games`) and query strings (`?portal=staff`) | React Router in declarative mode with nested routes (`/departments/games`, `/portals/staff`)                                           |
+| Content       | Hard-coded in the markup                                                         | Typed data modules in `src/data/`                                                                                                      |
+| UI            | Duplicated markup per page                                                       | Reusable components (`Button`, `Card`, `Section`, `PageHero`, `Icon` and more)                                                         |
+| Layout        | Header and sidebar copied into every page                                        | One shared `AppLayout` with an `<Outlet />`                                                                                            |
+| Navigation    | Fixed sidebar                                                                    | A horizontal navbar with hover dropdowns on large screens and a slide-in menu on mobile                                                |
+| Icons         | Font Awesome via CDN                                                             | `lucide-react`, tree-shaken through one `Icon` wrapper                                                                                 |
+| Styling       | Three global stylesheets                                                         | Tailwind utilities with semantic design tokens in `src/index.css`                                                                      |
+| Accessibility | Partial ARIA labels                                                              | Skip link, landmarks, focus management on route change, keyboard-operable menus, carousel and lightbox, and respect for reduced motion |
 
 ## Features
 
@@ -70,19 +73,18 @@ The site started as a static project: three HTML pages (`index.html`, `departmen
 - **Scroll and focus management**: each route change scrolls to the top and moves focus to the main content. In-page anchors scroll smoothly.
 - **Back-to-top button** and an embedded location map.
 
-> **Note:** The portal login screens are front-end only. Submitting the form only shows a confirmation; it does not check credentials. Connect a real authentication backend before you use the portals to protect any data.
+> **Note:** The portal login screens are front-end only. Submitting the form only shows a confirmation; it does not check credentials. A real authentication backend is scheduled for implementation.
 
 ## Routes
 
-| Path | Page |
-| --- | --- |
-| `/` | Home |
-| `/departments` | All departments |
-| `/departments/:slug` | One category: `academics`, `games`, `student-support`, `music` |
-| `/portals` | Redirects to the default portal |
-| `/portals/:portalId` | Portal login: `students`, `staff`, `alumni` |
-| `/index.html`, `/departments.html`, `/login.html` | Legacy URLs, redirected to the routes above |
-| `*` | 404 Not Found |
+| Path                                              | Page                                                           |
+| ------------------------------------------------- | -------------------------------------------------------------- |
+| `/`                                               | Home                                                           |
+| `/departments`                                    | All departments                                                |
+| `/departments/:slug`                              | One category: `academics`, `games`, `student-support`, `music` |
+| `/portals`                                        | Redirects to the default portal                                |
+| `/portals/:portalId`                              | Portal login: `students`, `staff`, `alumni` |
+| `*`                                               | 404 Not Found                                                  |
 
 The route tree is in `src/App.tsx`:
 
@@ -98,7 +100,7 @@ The route tree is in `src/App.tsx`:
       <Route index element={<Navigate to={defaultPortalId} replace />} />
       <Route path=":portalId" element={<PortalLoginPage />} />
     </Route>
-    {/* legacy redirects + 404 */}
+    {/* 404 */}
   </Route>
 </Routes>
 ```
@@ -168,7 +170,7 @@ ngano_sec/
 ### Prerequisites
 
 - [Node.js](https://nodejs.org) 20.19 or newer (22 LTS or 24 recommended)
-- [pnpm](https://pnpm.io) (the repo ships a `pnpm-lock.yaml`). npm and yarn also work.
+- [npm](https://www.npmjs.com) (the repo ships a `package-lock.json`). pnpm and yarn also work.
 
 ### Installation
 
@@ -178,53 +180,53 @@ git clone https://github.com/munyuaW/ngano_sec.git
 cd ngano_sec
 
 # 2. Install dependencies
-pnpm install
+npm install
 
 # 3. Start the development server
-pnpm dev
+npm run dev
 ```
 
-Then open [http://localhost:5173](http://localhost:5173) in your browser. Saved changes reload instantly.
+Then open [http://localhost:3000](http://localhost:3000) in your browser. Saved changes reload instantly.
 
 ### Production build
 
 ```bash
-pnpm build     # Type-checks, then builds optimised files into dist/
-pnpm preview   # Serves the dist/ build locally to check it
+npm run build     # Type-checks, then builds optimised files into dist/
+npm run preview   # Serves the dist/ build locally to check it
 ```
 
 ## Available scripts
 
-| Command | Description |
-| --- | --- |
-| `pnpm dev` | Start the Vite dev server with hot module replacement |
-| `pnpm build` | Type-check with `tsc -b`, then build for production into `dist/` |
-| `pnpm preview` | Serve the production build locally |
-| `pnpm typecheck` | Run the TypeScript compiler without building |
+| Command          | Description                                                      |
+| ---------------- | ---------------------------------------------------------------- |
+| `npm run dev`    | Start the Vite dev server with hot module replacement            |
+| `npm run build`  | Type-check with `tsc -b`, then build for production into `dist/` |
+| `npm run preview`| Serve the production build locally                               |
+| `npm run typecheck`| Run the TypeScript compiler without building                     |
 
 ## Editing content
 
 Most updates only need changes to one file in `src/data/`. You do not need to touch any components.
 
-| To change... | Edit |
-| --- | --- |
-| Phone, email, address, map or motto | `src/data/site.ts` |
-| Hero slides, welcome or leadership messages | `src/data/home.ts` |
-| News, events, testimonials or gallery images | `src/data/community.ts` |
-| CBE pathways or downloadable resources | `src/data/academics.ts` |
-| Departments and heads of department | `src/data/departments.ts` |
-| Portal names, descriptions or field labels | `src/data/portals.ts` |
-| Navbar and mobile menu links | `src/data/navigation.ts` |
+| To change...                                 | Edit                      |
+| -------------------------------------------- | ------------------------- |
+| Phone, email, address, map or motto          | `src/data/site.ts`        |
+| Hero slides, welcome or leadership messages  | `src/data/home.ts`        |
+| News, events, testimonials or gallery images | `src/data/community.ts`   |
+| CBE pathways or downloadable resources       | `src/data/academics.ts`   |
+| Departments and heads of department          | `src/data/departments.ts` |
+| Portal names, descriptions or field labels   | `src/data/portals.ts`     |
+| Navbar and mobile menu links                 | `src/data/navigation.ts`  |
 
 **Adding an image or PDF:** put the file in `public/images/...` or `public/downloads/...` and refer to it with a root-relative path such as `/images/gallery/sports-day.jpg`.
 
 **Adding a department category:** add an entry to `src/data/departments.ts`. Its `slug` becomes the `/departments/<slug>` route, and the filter bar, navbar dropdown and mobile menu pick it up automatically.
 
-TypeScript checks every data file against the types in `src/types/index.ts`. A missing or misspelled field shows up as an error in `pnpm typecheck`.
+TypeScript checks every data file against the types in `src/types/index.ts`. A missing or misspelled field shows up as an error in `npm run typecheck`.
 
 ## Deployment
 
-The site deploys to [Vercel](https://vercel.com). Vercel detects Vite and runs `pnpm build`, which outputs `dist/`. `vercel.json` provides:
+The site deploys to [Vercel](https://vercel.com). Vercel detects Vite and runs `npm run build`, which outputs `dist/`. `vercel.json` provides:
 
 - **SPA rewrites:** any path that is not a static asset is served `index.html`, so deep links such as `/departments/music` work when the page is refreshed.
 - **Security headers:** `X-Content-Type-Options`, `Referrer-Policy`, `Strict-Transport-Security` and a restrictive `Permissions-Policy`.
@@ -249,6 +251,6 @@ On any other static host, configure a similar fallback that serves `index.html` 
 
 ## Author and license
 
-Created by [munyuaw.io](https://munyuaw.github.io/my-portfolio/).
+Created by [munyuaw](https://munyuadev.co.ke).
 
 © 2025 Ngano Secondary. All rights reserved.
