@@ -42,11 +42,14 @@ export function Lightbox({ images, index, onChange }: LightboxProps) {
       onClick={(event) => {
         if (event.target === event.currentTarget) onChange(null);
       }}
-      className="m-auto max-h-none max-w-none bg-transparent p-4"
-    >
-      {image ? (
+      className="m-auto max-h-none max-w-none bg-transparent p-4">
+      {image ?
         <figure className="flex flex-col items-center gap-3">
-          <img src={assetUrl(image.src)} alt={image.alt} className="max-h-[80vh] max-w-[92vw] rounded-lg object-contain" />
+          <img
+            src={assetUrl(image.src)}
+            alt={image.alt}
+            className="max-h-[80vh] max-w-[92vw] rounded-lg object-contain"
+          />
           <figcaption className="text-center text-navy-foreground">
             {image.alt}
             <span className="ml-2 text-navy-muted">
@@ -54,18 +57,31 @@ export function Lightbox({ images, index, onChange }: LightboxProps) {
             </span>
           </figcaption>
           <div className="flex gap-2">
-            <Button variant="inverse" size="icon" onClick={() => step(-1)} aria-label="Previous photo">
+            <Button
+              variant="inverse"
+              size="icon"
+              onClick={() => step(-1)}
+              aria-label="Previous photo">
               <Icon name="chevronLeft" />
             </Button>
-            <Button variant="inverse" size="icon" onClick={() => onChange(null)} aria-label="Close photo viewer" autoFocus>
+            <Button
+              variant="inverse"
+              size="icon"
+              onClick={() => onChange(null)}
+              aria-label="Close photo viewer"
+              autoFocus>
               <Icon name="close" />
             </Button>
-            <Button variant="inverse" size="icon" onClick={() => step(1)} aria-label="Next photo">
+            <Button
+              variant="inverse"
+              size="icon"
+              onClick={() => step(1)}
+              aria-label="Next photo">
               <Icon name="chevronRight" />
             </Button>
           </div>
         </figure>
-      ) : null}
+      : null}
     </dialog>
   );
 }

@@ -7,9 +7,9 @@ import { cn } from "@/lib/cn";
 const tabClasses = ({ isActive }: { isActive: boolean }) =>
   cn(
     "inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border px-4 font-semibold transition-colors",
-    isActive
-      ? "border-primary bg-primary text-primary-foreground"
-      : "border-border bg-surface text-foreground hover:border-primary hover:text-primary",
+    isActive ?
+      "border-primary bg-primary text-primary-foreground"
+    : "border-border bg-surface text-foreground hover:border-primary hover:text-primary",
   );
 
 export function DepartmentsLayout() {
@@ -29,7 +29,9 @@ export function DepartmentsLayout() {
             </li>
             {departmentCategories.map((category) => (
               <li key={category.slug}>
-                <NavLink to={`/departments/${category.slug}`} className={tabClasses}>
+                <NavLink
+                  to={`/departments/${category.slug}`}
+                  className={tabClasses}>
                   <Icon name={category.icon} size={16} />
                   {category.name}
                 </NavLink>

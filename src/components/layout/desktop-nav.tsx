@@ -12,7 +12,9 @@ const itemClasses =
   "inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition-colors";
 
 function stateClasses(active: boolean) {
-  return active ? "bg-primary-soft text-primary" : "text-foreground hover:bg-primary-soft hover:text-primary";
+  return active ?
+      "bg-primary-soft text-primary"
+    : "text-foreground hover:bg-primary-soft hover:text-primary";
 }
 
 function DesktopLink({ item }: { item: NavLinkItem }) {
@@ -20,7 +22,10 @@ function DesktopLink({ item }: { item: NavLinkItem }) {
   const active = isNavTargetActive(item.to, location);
 
   return (
-    <Link to={item.to} aria-current={active ? "page" : undefined} className={cn(itemClasses, stateClasses(active))}>
+    <Link
+      to={item.to}
+      aria-current={active ? "page" : undefined}
+      className={cn(itemClasses, stateClasses(active))}>
       {item.label}
     </Link>
   );
@@ -78,7 +83,8 @@ function DesktopGroup({ group }: { group: NavGroupItem }) {
   };
 
   const handleBlur = (event: FocusEvent<HTMLLIElement>) => {
-    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) hide();
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null))
+      hide();
   };
 
   return (
@@ -87,8 +93,7 @@ function DesktopGroup({ group }: { group: NavGroupItem }) {
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
       onKeyDown={handleKeyDown}
-      onBlur={handleBlur}
-    >
+      onBlur={handleBlur}>
       <button
         ref={triggerRef}
         type="button"
@@ -98,13 +103,19 @@ function DesktopGroup({ group }: { group: NavGroupItem }) {
           lastPointerType.current = event.pointerType;
         }}
         onClick={handleClick}
-        className={cn(itemClasses, stateClasses(containsActive || isOpen))}
-      >
+        className={cn(itemClasses, stateClasses(containsActive || isOpen))}>
         {group.label}
-        <Icon name="chevronDown" size={16} className={cn("transition-transform", isOpen && "rotate-180")} />
+        <Icon
+          name="chevronDown"
+          size={16}
+          className={cn("transition-transform", isOpen && "rotate-180")}
+        />
       </button>
       {/* Top padding bridges the gap so the pointer can travel into the menu without closing it. */}
-      <div id={menuId} hidden={!isOpen} className="absolute left-0 top-full z-40 pt-2">
+      <div
+        id={menuId}
+        hidden={!isOpen}
+        className="absolute left-0 top-full z-40 pt-2">
         <ul className="flex min-w-60 flex-col gap-1 rounded-card border border-border bg-surface p-2 shadow-lg">
           {group.children.map((child) => {
             const active = isNavTargetActive(child.to, location);
@@ -115,9 +126,10 @@ function DesktopGroup({ group }: { group: NavGroupItem }) {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold transition-colors",
-                    active ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-primary-soft hover:text-primary",
-                  )}
-                >
+                    active ?
+                      "bg-primary text-primary-foreground"
+                    : "text-foreground hover:bg-primary-soft hover:text-primary",
+                  )}>
                   <Icon name={child.icon} size={16} />
                   {child.label}
                 </Link>
@@ -130,18 +142,22 @@ function DesktopGroup({ group }: { group: NavGroupItem }) {
   );
 }
 
-export function DesktopNav({ items, className }: { items: NavEntry[]; className?: string }) {
+export function DesktopNav({
+  items,
+  className,
+}: {
+  items: NavEntry[];
+  className?: string;
+}) {
   return (
     <nav aria-label="Main" className={className}>
       <ul className="flex items-center gap-1">
         {items.map((item) =>
-          item.type === "group" ? (
+          item.type === "group" ?
             <DesktopGroup key={item.label} group={item} />
-          ) : (
-            <li key={item.to}>
+          : <li key={item.to}>
               <DesktopLink item={item} />
-            </li>
-          ),
+            </li>,
         )}
       </ul>
     </nav>

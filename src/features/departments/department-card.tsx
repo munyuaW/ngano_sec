@@ -14,20 +14,27 @@ export function DepartmentCard({ department }: { department: Department }) {
         />
         <h3 className="text-2xl font-bold">{department.name}</h3>
       </div>
-      {department.subjects?.length ? <TagList items={department.subjects} label={`${department.name} subjects`} /> : null}
+      {department.subjects?.length ?
+        <TagList
+          items={department.subjects}
+          label={`${department.name} subjects`}
+        />
+      : null}
       <div className="grid gap-6 md:grid-cols-[1fr_auto]">
         <div className="flex flex-col gap-2">
           <h4 className="text-lg font-bold">{department.statementTitle}</h4>
-          <p className="text-pretty text-muted-foreground">{department.statement}</p>
+          <p className="text-pretty text-muted-foreground">
+            {department.statement}
+          </p>
         </div>
-        {department.featureImage ? (
+        {department.featureImage ?
           <img
             src={assetUrl(department.featureImage.src)}
             alt={department.featureImage.alt}
             loading="lazy"
-            className="aspect-[4/3] w-full rounded-lg object-cover md:w-64"
+            className="aspect-4/3 w-full rounded-lg object-cover md:w-64"
           />
-        ) : null}
+        : null}
       </div>
     </Card>
   );

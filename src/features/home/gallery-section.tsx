@@ -13,7 +13,10 @@ export function GallerySection({ images }: { images: ImageAsset[] }) {
   const visible = showAll ? images : images.slice(0, INITIAL_COUNT);
 
   return (
-    <Section id="gallery" title="Gallery" description="Moments from classrooms, competitions and celebrations.">
+    <Section
+      id="gallery"
+      title="Gallery"
+      description="Moments from classrooms, competitions and celebrations.">
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
         {visible.map((image, i) => (
           <li key={image.src}>
@@ -21,8 +24,7 @@ export function GallerySection({ images }: { images: ImageAsset[] }) {
               type="button"
               onClick={() => setActiveIndex(i)}
               aria-label={`View larger: ${image.alt}`}
-              className="group block w-full overflow-hidden rounded-lg"
-            >
+              className="group block w-full overflow-hidden rounded-lg">
               <img
                 src={assetUrl(image.src)}
                 alt=""
@@ -33,11 +35,14 @@ export function GallerySection({ images }: { images: ImageAsset[] }) {
           </li>
         ))}
       </ul>
-      {images.length > INITIAL_COUNT ? (
-        <Button variant="outline" onClick={() => setShowAll((s) => !s)} className="self-center">
+      {images.length > INITIAL_COUNT ?
+        <Button
+          variant="outline"
+          onClick={() => setShowAll((s) => !s)}
+          className="self-center">
           {showAll ? "Show fewer photos" : `Show all ${images.length} photos`}
         </Button>
-      ) : null}
+      : null}
       <Lightbox images={images} index={activeIndex} onChange={setActiveIndex} />
     </Section>
   );

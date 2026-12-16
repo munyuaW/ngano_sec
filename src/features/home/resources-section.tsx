@@ -8,9 +8,18 @@ import type { DownloadItem, ExternalResource } from "@/types";
 const rowClasses =
   "flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 py-2 font-semibold text-foreground hover:bg-primary-soft hover:text-primary";
 
-export function ResourcesSection({ downloads, links }: { downloads: DownloadItem[]; links: ExternalResource[] }) {
+export function ResourcesSection({
+  downloads,
+  links,
+}: {
+  downloads: DownloadItem[];
+  links: ExternalResource[];
+}) {
   return (
-    <Section id="resources" title="Resources" description="Curriculum guides, subject designs and teaching materials.">
+    <Section
+      id="resources"
+      title="Resources"
+      description="Curriculum guides, subject designs and teaching materials.">
       <div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
         <Card className="flex flex-col gap-4">
           <h3 className="text-xl font-bold">Downloads (PDF)</h3>
@@ -31,7 +40,9 @@ export function ResourcesSection({ downloads, links }: { downloads: DownloadItem
           <ul className="flex flex-col gap-1">
             {links.map((item) => (
               <li key={item.url}>
-                <ExternalLink href={item.url} className={`${rowClasses} hover:no-underline`}>
+                <ExternalLink
+                  href={item.url}
+                  className={`${rowClasses} hover:no-underline`}>
                   <span className="flex-1">{item.title}</span>
                 </ExternalLink>
               </li>

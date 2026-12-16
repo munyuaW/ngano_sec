@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent } from "react";
+import { useId, useState, type SubmitEvent } from "react";
 import { NavLink, useParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -23,9 +23,14 @@ export function PortalLoginPage() {
 function PortalLogin({ portal }: { portal: Portal }) {
   useDocumentTitle(portal.title);
   const [submitted, setSubmitted] = useState(false);
-  const ids = { heading: useId(), username: useId(), password: useId(), remember: useId() };
+  const ids = {
+    heading: useId(),
+    username: useId(),
+    password: useId(),
+    remember: useId(),
+  };
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitted(true);
   }
@@ -41,10 +46,11 @@ function PortalLogin({ portal }: { portal: Portal }) {
                 className={({ isActive }) =>
                   cn(
                     "flex min-h-11 items-center justify-center rounded-lg text-sm font-semibold transition-colors",
-                    isActive ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-primary",
+                    isActive ?
+                      "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-primary",
                   )
-                }
-              >
+                }>
                 {item.label}
               </NavLink>
             </li>
@@ -52,7 +58,9 @@ function PortalLogin({ portal }: { portal: Portal }) {
         </ul>
       </nav>
 
-      <section aria-labelledby={ids.heading} className="flex flex-col gap-6 rounded-[var(--radius-card)] border border-border bg-surface p-8 shadow-sm">
+      <section
+        aria-labelledby={ids.heading}
+        className="flex flex-col gap-6 rounded-(--radius-card) border border-border bg-surface p-8 shadow-sm">
         <div className="flex flex-col items-center gap-3 text-center">
           <span className="flex size-14 items-center justify-center rounded-full bg-primary-soft text-primary">
             <Icon name={portal.icon} size={28} />
@@ -60,7 +68,9 @@ function PortalLogin({ portal }: { portal: Portal }) {
           <h1 id={ids.heading} className="text-3xl font-bold">
             {portal.title}
           </h1>
-          <p className="text-pretty text-muted-foreground">{portal.description}</p>
+          <p className="text-pretty text-muted-foreground">
+            {portal.description}
+          </p>
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -85,14 +95,20 @@ function PortalLogin({ portal }: { portal: Portal }) {
             <PasswordField id={ids.password} inputClassName={inputClasses} />
           </div>
           <div className="flex items-center justify-between gap-4 text-sm">
-            <label htmlFor={ids.remember} className="flex min-h-11 items-center gap-2">
-              <input id={ids.remember} name="remember" type="checkbox" className="size-4 accent-primary" />
+            <label
+              htmlFor={ids.remember}
+              className="flex min-h-11 items-center gap-2">
+              <input
+                id={ids.remember}
+                name="remember"
+                type="checkbox"
+                className="size-4 accent-primary"
+              />
               Remember me
             </label>
             <a
               href={`mailto:${contact.email}?subject=${encodeURIComponent(`${portal.title} password reset`)}`}
-              className="font-semibold text-primary underline-offset-4 hover:underline"
-            >
+              className="font-semibold text-primary underline-offset-4 hover:underline">
               Forgot password?
             </a>
           </div>
@@ -100,11 +116,20 @@ function PortalLogin({ portal }: { portal: Portal }) {
             <Icon name="lock" size={18} />
             Sign in
           </Button>
-          <p role="status" className={cn("rounded-lg bg-primary-soft px-3 py-2 text-sm text-foreground", !submitted && "sr-only")}>
-            {submitted ? "Online portals are still being set up. Please contact the school office for access." : ""}
+          <p
+            role="status"
+            className={cn(
+              "rounded-lg bg-primary-soft px-3 py-2 text-sm text-foreground",
+              !submitted && "sr-only",
+            )}>
+            {submitted ?
+              "Online portals are still being set up. Please contact the school office for access."
+            : ""}
           </p>
         </form>
-        <p className="text-center text-sm text-muted-foreground">{portal.helpText}</p>
+        <p className="text-center text-sm text-muted-foreground">
+          {portal.helpText}
+        </p>
       </section>
     </div>
   );

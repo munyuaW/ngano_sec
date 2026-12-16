@@ -43,10 +43,14 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
-const g = (file: string, alt: string): ImageAsset => ({ src: `/images/gallery/${file}`, alt });
+const g = (file: string, alt: string): ImageAsset => ({
+  src: `/images/gallery/${file}`,
+  alt,
+});
 const agm = "2025 Prize-giving and Mega AGM";
 const compound = "A view of a section of the school compound";
-const charity = "Boarding students and staff on a charity mission at Talitha Kum, Nyahururu";
+const charity =
+  "Boarding students and staff on a charity mission at Talitha Kum, Nyahururu";
 
 export const gallery: ImageAsset[] = [
   g("class-of-2026.webp", "Class of 2026"),
@@ -61,17 +65,26 @@ export const gallery: ImageAsset[] = [
   g("agm-2025-BOM.webp", "Members of the Board of Management"),
   g("agm-2025-g9.webp", "Grade 9 students perform during the 2025 AGM"),
   g("agm-2025-mca.webp", "Charagita Ward MCA aspirants at the 2025 AGM"),
-  g("agm-2025-music-stidents.webp", "Music students awarded for exemplary performance"),
+  g(
+    "agm-2025-music-stidents.webp",
+    "Music students awarded for exemplary performance",
+  ),
   g("agm-2025-sing-a-song.webp", "Students singing at the 2025 AGM"),
   g("agm-2025.webp", "Guests at the 2025 AGM"),
   g("agm-4.webp", "Best students, class of 2023/2024"),
   g("art&music.webp", "Music students"),
   g("class-of-2025.webp", "Class of 2025"),
-  g("governor_bursary_cheque.webp", "Governor Badilisha presents the bursary cheque"),
+  g(
+    "governor_bursary_cheque.webp",
+    "Governor Badilisha presents the bursary cheque",
+  ),
   g("handball-1.webp", "Girls' handball team"),
   g("handball-2.webp", "Girls' handball team"),
   g("handball-girls-in-thika.webp", "Girls' handball team in Thika"),
-  g("handball-muchira.webp", "M.P. Muchira donates games uniforms to the handball teams"),
+  g(
+    "handball-muchira.webp",
+    "M.P. Muchira donates games uniforms to the handball teams",
+  ),
   g("mp-muchira.webp", "M.P. Muchira with the handball teams"),
   g("lab.webp", "Science laboratory prepared for a practical"),
   g("school-bus.jpg", "The school bus"),

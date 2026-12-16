@@ -81,5 +81,12 @@ interface IconProps {
 
 export function Icon({ name, size = 20, className }: IconProps) {
   const Component = icons[name];
-  return <Component size={size} className={className} aria-hidden="true" focusable="false" />;
+  return (
+    <Component
+      size={size}
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+    />
+  );
 }

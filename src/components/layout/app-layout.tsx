@@ -18,19 +18,25 @@ export function AppLayout() {
   // Close the mobile drawer on navigation, and whenever the desktop navbar takes over.
   const menuOpen = !isDesktop && menu.open && menu.locationKey === location.key;
   const openMenu = () => setMenu({ open: true, locationKey: location.key });
-  const closeMenu = useCallback(() => setMenu((current) => ({ ...current, open: false })), []);
+  const closeMenu = useCallback(
+    () => setMenu((current) => ({ ...current, open: false })),
+    [],
+  );
 
   return (
     <>
       <a
         href={`#${MAIN_ID}`}
-        className="sr-only z-60 rounded-lg bg-primary px-4 py-3 font-semibold text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-      >
+        className="sr-only z-60 rounded-lg bg-primary px-4 py-3 font-semibold text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         Skip to main content
       </a>
       <ScrollManager mainId={MAIN_ID} />
       <div className="flex min-h-dvh flex-col">
-        <SiteHeader menuId={MOBILE_MENU_ID} menuOpen={menuOpen} onOpenMenu={openMenu} />
+        <SiteHeader
+          menuId={MOBILE_MENU_ID}
+          menuOpen={menuOpen}
+          onOpenMenu={openMenu}
+        />
         <main id={MAIN_ID} tabIndex={-1} className="flex-1">
           <Outlet />
         </main>

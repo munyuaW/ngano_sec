@@ -1,7 +1,13 @@
 import { useState } from "react";
 import { Icon } from "@/components/ui/icon";
 
-export function PasswordField({ id, inputClassName }: { id: string; inputClassName: string }) {
+export function PasswordField({
+  id,
+  inputClassName,
+}: {
+  id: string;
+  inputClassName: string;
+}) {
   const [visible, setVisible] = useState(false);
 
   return (
@@ -21,8 +27,7 @@ export function PasswordField({ id, inputClassName }: { id: string; inputClassNa
         aria-label={visible ? "Hide password" : "Show password"}
         aria-pressed={visible}
         aria-controls={id}
-        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted-foreground hover:text-primary"
-      >
+        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted-foreground hover:text-primary">
         <Icon name={visible ? "eyeOff" : "eye"} />
       </button>
     </div>

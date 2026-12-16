@@ -16,7 +16,8 @@ export const portals: Portal[] = [
     id: "staff",
     label: "Staff",
     title: "Staff Portal",
-    description: "Manage classes, attendance, lesson plans and internal communications.",
+    description:
+      "Manage classes, attendance, lesson plans and internal communications.",
     icon: "bookOpen",
     usernameLabel: "Staff email",
     usernameType: "email",
@@ -27,12 +28,14 @@ export const portals: Portal[] = [
     id: "alumni",
     label: "Alumni",
     title: "Alumni Portal",
-    description: "Stay connected with events, giving opportunities and class updates.",
+    description:
+      "Stay connected with events, giving opportunities and class updates.",
     icon: "graduationCap",
     usernameLabel: "Alumni email",
     usernameType: "email",
     usernamePlaceholder: "e.g. mdmjanedoe@yahoo.com",
-    helpText: "First time here? Use the activation link from your invite email.",
+    helpText:
+      "First time here? Use the activation link from your invite email.",
   },
 ];
 

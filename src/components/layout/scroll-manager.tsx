@@ -14,14 +14,18 @@ export function ScrollManager({ mainId }: { mainId: string }) {
     isFirstRender.current = false;
 
     const frame = requestAnimationFrame(() => {
-      const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+      const target =
+        hash ?
+          document.getElementById(decodeURIComponent(hash.slice(1)))
+        : null;
       if (target) {
         target.scrollIntoView();
         if (!skipFocus) target.focus({ preventScroll: true });
         return;
       }
       window.scrollTo({ top: 0 });
-      if (!skipFocus) document.getElementById(mainId)?.focus({ preventScroll: true });
+      if (!skipFocus)
+        document.getElementById(mainId)?.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
   }, [pathname, hash, mainId]);

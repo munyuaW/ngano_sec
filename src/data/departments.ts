@@ -20,7 +20,10 @@ export const departmentCategories: DepartmentCategory[] = [
       },
       {
         name: "Sciences",
-        headImage: { src: "/images/teachers/mugo.jpg", alt: "Head of the Sciences department" },
+        headImage: {
+          src: "/images/teachers/mugo.jpg",
+          alt: "Head of the Sciences department",
+        },
         subjects: ["Physics", "Chemistry", "Biology"],
         statementTitle: "From the Head of Department",
         statement:
@@ -28,7 +31,10 @@ export const departmentCategories: DepartmentCategory[] = [
       },
       {
         name: "Languages",
-        headImage: { src: "/images/teachers/kiruthi.jpg", alt: "Head of the Languages department" },
+        headImage: {
+          src: "/images/teachers/kiruthi.jpg",
+          alt: "Head of the Languages department",
+        },
         subjects: ["English", "Kiswahili"],
         statementTitle: "From the Head of Department",
         statement:
@@ -36,7 +42,10 @@ export const departmentCategories: DepartmentCategory[] = [
       },
       {
         name: "Humanities",
-        headImage: { src: "/images/teachers/mbugua.jpg", alt: "Head of the Humanities department" },
+        headImage: {
+          src: "/images/teachers/mbugua.jpg",
+          alt: "Head of the Humanities department",
+        },
         subjects: ["History", "Geography", "CRE"],
         statementTitle: "From the Head of Department",
         statement:
@@ -63,7 +72,8 @@ export const departmentCategories: DepartmentCategory[] = [
     slug: "games",
     name: "Games",
     icon: "volleyball",
-    summary: "Sports and physical education that build fitness, teamwork and sportsmanship.",
+    summary:
+      "Sports and physical education that build fitness, teamwork and sportsmanship.",
     departments: [
       {
         name: "Games",
@@ -82,11 +92,15 @@ export const departmentCategories: DepartmentCategory[] = [
     slug: "student-support",
     name: "Student Support",
     icon: "users",
-    summary: "Guidance, counseling, clubs and societies that support every learner beyond the classroom.",
+    summary:
+      "Guidance, counseling, clubs and societies that support every learner beyond the classroom.",
     departments: [
       {
         name: "Guidance & Counseling",
-        headImage: { src: "/images/teachers/annG.JPG", alt: "Head of Guidance and Counseling" },
+        headImage: {
+          src: "/images/teachers/annG.JPG",
+          alt: "Head of Guidance and Counseling",
+        },
         statementTitle: "From the Head of Department",
         statement:
           "When life throws curveballs, we find ourselves in need of a hand to hold on to. While this is the normal human experience, it can be especially challenging for students navigating the complexities of adolescence and early adulthood. Our commitment is to provide a safe and supportive environment where students can feel seen, heard, and valued.",
@@ -104,7 +118,8 @@ export const departmentCategories: DepartmentCategory[] = [
     slug: "music",
     name: "Music",
     icon: "guitar",
-    summary: "Art and music programmes that nurture creativity and self-expression.",
+    summary:
+      "Art and music programmes that nurture creativity and self-expression.",
     departments: [
       {
         name: "Art and Music",
@@ -112,7 +127,10 @@ export const departmentCategories: DepartmentCategory[] = [
         statementTitle: "From the Head of Department",
         statement:
           "Art and music are essential components of a well-rounded education. They foster creativity, self-expression, and cultural appreciation. Our department is dedicated to providing students with opportunities to explore their artistic talents and develop their skills in various mediums. We believe that every student has the potential to be an artist, and we are here to nurture that potential.",
-        featureImage: { src: "/images/gallery/art&music.webp", alt: "Music students performing" },
+        featureImage: {
+          src: "/images/gallery/art&music.webp",
+          alt: "Music students performing",
+        },
       },
     ],
   },

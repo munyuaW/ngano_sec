@@ -22,8 +22,7 @@ export function BackToTop() {
       className={cn(
         "fixed bottom-5 right-5 z-30 flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-opacity hover:bg-primary-hover",
         visible ? "opacity-100" : "pointer-events-none opacity-0",
-      )}
-    >
+      )}>
       <Icon name="arrowUp" />
     </button>
   );

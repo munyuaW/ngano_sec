@@ -8,7 +8,13 @@ import type { NavEntry, NavGroupItem, NavLinkItem } from "@/types";
 const itemClasses =
   "flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-base font-semibold transition-colors";
 
-function MobileMenuLink({ item, nested = false }: { item: NavLinkItem; nested?: boolean }) {
+function MobileMenuLink({
+  item,
+  nested = false,
+}: {
+  item: NavLinkItem;
+  nested?: boolean;
+}) {
   const location = useLocation();
   const active = isNavTargetActive(item.to, location);
 
@@ -19,9 +25,10 @@ function MobileMenuLink({ item, nested = false }: { item: NavLinkItem; nested?: 
       className={cn(
         itemClasses,
         nested && "text-[0.95rem] font-normal",
-        active ? "bg-primary text-primary-foreground" : "text-navy-muted hover:bg-navy-soft hover:text-navy-foreground",
-      )}
-    >
+        active ?
+          "bg-primary text-primary-foreground"
+        : "text-navy-muted hover:bg-navy-soft hover:text-navy-foreground",
+      )}>
       <Icon name={item.icon} size={nested ? 16 : 20} />
       {item.label}
     </Link>
@@ -44,14 +51,22 @@ function MobileMenuGroup({ group }: { group: NavGroupItem }) {
         onClick={() => setExpanded(!open)}
         className={cn(
           itemClasses,
-          containsActive ? "text-navy-foreground" : "text-navy-muted hover:bg-navy-soft hover:text-navy-foreground",
-        )}
-      >
+          containsActive ?
+            "text-navy-foreground"
+          : "text-navy-muted hover:bg-navy-soft hover:text-navy-foreground",
+        )}>
         <Icon name={group.icon} />
         <span className="flex-1 text-left">{group.label}</span>
-        <Icon name="chevronDown" size={16} className={cn("transition-transform", open && "rotate-180")} />
+        <Icon
+          name="chevronDown"
+          size={16}
+          className={cn("transition-transform", open && "rotate-180")}
+        />
       </button>
-      <ul id={listId} hidden={!open} className="ml-5 mt-1 flex flex-col gap-1 border-l border-navy-soft pl-3">
+      <ul
+        id={listId}
+        hidden={!open}
+        className="ml-5 mt-1 flex flex-col gap-1 border-l border-navy-soft pl-3">
         {group.children.map((child) => (
           <li key={child.to}>
             <MobileMenuLink item={child} nested />
@@ -67,13 +82,11 @@ export function MobileMenuNav({ items }: { items: NavEntry[] }) {
     <nav aria-label="Main">
       <ul className="flex flex-col gap-1">
         {items.map((item) =>
-          item.type === "group" ? (
+          item.type === "group" ?
             <MobileMenuGroup key={item.label} group={item} />
-          ) : (
-            <li key={item.to}>
+          : <li key={item.to}>
               <MobileMenuLink item={item} />
-            </li>
-          ),
+            </li>,
         )}
       </ul>
     </nav>
